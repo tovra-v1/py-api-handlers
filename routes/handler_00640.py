@@ -1,0 +1,49 @@
+from flask import redirect, url_for, request, make_response, render_template
+from helpers.utils import escape_for_html
+
+def init(app):
+
+	@app.route('/api/weakrand-02/Handler00640', methods=['GET'])
+	def Handler00640_get():
+		return Handler00640_post()
+
+	@app.route('/api/weakrand-02/Handler00640', methods=['POST'])
+	def Handler00640_post():
+		RESPONSE = ""
+
+		import helpers.utils
+		param = ""
+		
+		for name in request.headers.keys():
+			if name.lower() in helpers.utils.commonHeaderNames:
+				continue
+		
+			if request.headers.get_all(name):
+				param = name
+				break
+
+		bar = ''
+		if param:
+			bar = param.split(' ')[0]
+
+		import random
+		from helpers.utils import mysession
+
+		num = 'Handler00640'[13:]
+		user = f'SafeRandall{num}'
+		cookie = f'rememberMe{num}'
+		value = str(random.SystemRandom().random())[2:]
+
+		if cookie in mysession and request.cookies.get(cookie) == mysession[cookie]:
+			RESPONSE += (
+				f'Welcome back: {user}<br/>'
+			)
+		else:
+			mysession[cookie] = value
+			RESPONSE += (
+				f'{user} has been remembered with cookie: '
+				f'{cookie} whose value is: {mysession[cookie]}<br/>'
+			)
+
+		return RESPONSE
+

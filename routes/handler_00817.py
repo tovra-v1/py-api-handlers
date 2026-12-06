@@ -1,0 +1,38 @@
+from flask import redirect, url_for, request, make_response, render_template
+from helpers.utils import escape_for_html
+
+def init(app):
+
+	@app.route('/api/trustbound-00/Handler00817', methods=['GET'])
+	def Handler00817_get():
+		return Handler00817_post()
+
+	@app.route('/api/trustbound-00/Handler00817', methods=['POST'])
+	def Handler00817_post():
+		RESPONSE = ""
+
+		values = request.args.getlist("Handler00817")
+		param = ""
+		if values:
+			param = values[0]
+
+		import configparser
+		
+		bar = 'safe!'
+		conf14142 = configparser.ConfigParser()
+		conf14142.add_section('section14142')
+		conf14142.set('section14142', 'keyA-14142', 'a-Value')
+		conf14142.set('section14142', 'keyB-14142', param)
+		bar = conf14142.get('section14142', 'keyB-14142')
+
+		import flask
+
+		flask.session['userid'] = bar
+
+		RESPONSE += (
+			f'Item: \'userid\' with value \'{escape_for_html(bar)}'
+			'\'saved in session.'
+		)
+
+		return RESPONSE
+
